@@ -181,6 +181,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 12,
     minHeight: 80,
+    gap: 8,
   },
   chip: { width: 48, height: 48, borderRadius: 8 },
   demoParagraph: { color: "#ffffff", fontSize: 14, lineHeight: 20 },
