@@ -1,6 +1,6 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { PLAYBOOK_SECTIONS, PlaybookTopic } from "./_data";
+import { PLAYBOOK_SECTIONS, type PlaybookTopic } from "@/data/playbook";
 
 export default function PlaybookIndex() {
   return (
@@ -21,7 +21,15 @@ export default function PlaybookIndex() {
 
 function TopicCard({ topic }: { topic: PlaybookTopic }) {
   return (
-    <Pressable style={[styles.card, { backgroundColor: topic.color, shadowColor: topic.color }]}>
+    <Pressable
+      style={[
+        styles.card,
+        {
+          backgroundColor: topic.color,
+          boxShadow: `0px 4px 12px ${topic.color}59`,
+        },
+      ]}
+    >
       <View style={styles.iconChip}>
         <Text style={styles.iconGlyph}>{topic.icon}</Text>
       </View>
@@ -61,9 +69,6 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     padding: 12,
     marginBottom: 10,
-    shadowOpacity: 0.35,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 4 },
     elevation: 4,
   },
   iconChip: {
