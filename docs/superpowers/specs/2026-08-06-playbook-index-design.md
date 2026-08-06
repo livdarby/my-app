@@ -65,8 +65,10 @@ Exported as `PLAYBOOK_SECTIONS: PlaybookSection[]`, four entries, matching the c
 The index screen itself lives at:
 
 ```
-src/app/playbook/index.tsx
+src/app/index.tsx
 ```
+
+(Correction: originally this lived at `src/app/playbook/index.tsx`, reachable only at `/playbook`. Moved to the app's actual landing route so the playbook is visible without navigating anywhere first — the home screen's earlier placeholder "Hello, World" content is gone.)
 
 It renders a `ScrollView` that maps over `PLAYBOOK_SECTIONS`: a section header (`Text`) followed by a `map()` over that section's `topics`, each rendered as a card. Plain `map()`, not `FlatList`/`SectionList` (see non-goals).
 
@@ -82,15 +84,15 @@ It renders a `ScrollView` that maps over `PLAYBOOK_SECTIONS`: a section header (
 
 ## Component composition
 
-- `src/app/playbook/index.tsx` — the screen component. Imports `PLAYBOOK_SECTIONS` from `@/data/playbook`, renders the `ScrollView` + section/card structure, defines its own `StyleSheet.create` styles.
+- `src/app/index.tsx` — the screen component (the app's landing route). Imports `PLAYBOOK_SECTIONS` from `@/data/playbook`, renders the `ScrollView` + section/card structure, defines its own `StyleSheet.create` styles.
 - `src/data/playbook.ts` — the topic/section data described above. (Correction: an earlier draft placed this at `src/app/playbook/_data.ts` on the theory that a leading underscore excludes a file from Expo Router. That's incorrect — Expo Router only special-cases the exact filename `_layout` and `+`-prefixed files; anything else under `src/app/` becomes a real route. Verified via `npx expo export -p web`, which produced a live, blank `/playbook/_data` route. The data file lives outside `src/app/` entirely to avoid this.)
-- `src/app/playbook/_layout.tsx` — sets `headerShown: false` for this screen, since the default Stack header (light background, "playbook/index" title) doesn't match the dark full-bleed screen design and wasn't part of the original mockup.
+- `src/app/_layout.tsx` — the root layout overrides `headerShown: false` for the `index` screen specifically, since the default Stack header (light background) doesn't match the dark full-bleed screen design and wasn't part of the original mockup. (Correction: this was originally a separate `src/app/playbook/_layout.tsx` scoping the override to the `/playbook` segment; once the screen moved to `index`, that nested layout and its route folder no longer exist — the override now lives directly in the root layout, targeting `name="index"`.)
 - Color and spacing constants live as local `const`s at the top of `index.tsx` (not a shared theme file) — there's no second consumer yet, so a shared theme module would be premature.
 - Cards are `Pressable` with no `onPress` behavior for now (or a no-op) — wiring to `router.push(topic.slug)` happens when the first topic route is built.
 
 ## Testing / verification
 
-This is a visual screen with no business logic, so verification is manual: run the app (`expo start`), navigate to `/playbook`, and visually confirm against the approved mockup — grouped sections render in order, all 10 topics appear with correct labels/subtitles, cards are visually distinct and legible in the dark theme, and layout holds up on both a small and large device size (e.g. iPhone SE vs. iPhone Pro Max simulator, or resizing the web preview).
+This is a visual screen with no business logic, so verification is manual: run the app (`expo start`) and visually confirm against the approved mockup on the landing screen — grouped sections render in order, all 10 topics appear with correct labels/subtitles, cards are visually distinct and legible in the dark theme, and layout holds up on both a small and large device size (e.g. iPhone SE vs. iPhone Pro Max simulator, or resizing the web preview).
 
 ## Open items for later specs
 
