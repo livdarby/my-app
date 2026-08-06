@@ -33,7 +33,7 @@ One `Section` per primitive, each with a short caption, an interactive control, 
 1. **View** — two toggle buttons ("Column" / "Row") switch a `flexDirection` value applied to a demo `View` containing 3 colored square chips. Demonstrates that `column` is the default (unlike a web `<div>`), by letting you flip it and see the chips rearrange.
 2. **Text** — three toggle buttons ("No limit" / "1 line" / "2 lines") set `numberOfLines` on a demo paragraph, showing live truncation with an ellipsis. Caption calls out that only `<Text>` can hold raw strings, unlike a web `<div>`.
 3. **Pressable** — no toggle drives the core demo; press-and-hold directly shows the `style={({pressed}) => ...}` function form changing appearance (dimmed opacity while held). One additional toggle button flips a `disabled` state so both interaction states are visible on the same screen.
-4. **ScrollView** — two toggle buttons ("Vertical" / "Horizontal") set the `horizontal` prop on a demo `ScrollView` containing 6 sample items, so the difference between the default vertical axis and an explicit horizontal one is directly visible.
+4. **ScrollView** — two toggle buttons ("Vertical" / "Horizontal") set the `horizontal` prop on a demo `ScrollView` containing 12 sample items, so the difference between the default vertical axis and an explicit horizontal one is directly visible. (Correction: originally specified as 6 items — at that count the horizontal layout fit entirely on screen with nothing to actually scroll, since the row's total width stayed under typical screen width even though the column's total height already exceeded the box's `maxHeight`. 12 items reliably overflows in both orientations.)
 
 ### Visual tokens
 

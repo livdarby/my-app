@@ -93,7 +93,7 @@ function PressableSection() {
 
 function ScrollViewSection() {
   const [horizontal, setHorizontal] = useState(false);
-  const items = ["1", "2", "3", "4", "5", "6"];
+  const items = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
   return (
     <Section
       title="ScrollView"
