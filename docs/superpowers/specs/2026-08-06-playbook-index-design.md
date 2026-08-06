@@ -36,11 +36,13 @@ A "Gradient Playground" mockup was reviewed and approved via the brainstorming v
 
 ## Data & structure
 
-A small colocated data file holds the topic list as plain data (no classes/abstractions):
+A small data file holds the topic list as plain data (no classes/abstractions). It lives outside the route tree at:
 
 ```
-src/app/playbook/_data.ts
+src/data/playbook.ts
 ```
+
+(See the correction note under Component composition below — this was originally placed under `src/app/playbook/` on an incorrect assumption about Expo Router's routing rules.)
 
 Shape:
 
@@ -73,15 +75,16 @@ It renders a `ScrollView` that maps over `PLAYBOOK_SECTIONS`: a section header (
 - **Screen background:** solid dark plum, `#15101f`.
 - **Section header text:** small, uppercase, letter-spaced, muted lavender `#a89bc9`, e.g. "LAYOUT & STYLING".
 - **Cards:** solid tinted background color per topic. Colors are grouped by hue family per category (drawing from the approved mockup's gradient stops), e.g. purples/pinks for one category, teals for another, ambers for another — exact hex values chosen during implementation to stay visually distinct within and across groups.
-- **Card glow:** a colored shadow matching the card's own color (`shadowColor` = card color, soft `shadowOpacity`/`shadowRadius`, plus `elevation` for Android) to keep a "glowing" quality without a real gradient.
+- **Card glow:** a single cross-platform `boxShadow` string colored to match the card (e.g. `` `0px 4px 12px ${topic.color}59` ``) to keep a "glowing" quality without a real gradient. (Correction: an earlier draft split this across `shadowColor` plus separate `shadowOpacity`/`shadowRadius`/`shadowOffset` — that renders fine on native but silently produces zero blur/offset on React Native Web, since RNW resolves a static-vs-inline shadow split independently instead of merging it.)
 - **Icon chip:** small translucent white circle (`rgba(255,255,255,0.22)`) containing a simple glyph, left-aligned in the card.
 - **Card text:** label in bold white (~15px), subtitle in ~80%-opacity white (~11px) beneath it.
 - **Spacing:** 16px horizontal screen padding, ~10px vertical gap between cards within a section, ~20px gap between section groups.
 
 ## Component composition
 
-- `src/app/playbook/index.tsx` — the screen component. Imports `PLAYBOOK_SECTIONS` from `_data.ts`, renders the `ScrollView` + section/card structure, defines its own `StyleSheet.create` styles.
-- `src/app/playbook/_data.ts` — the topic/section data described above. A leading underscore keeps Expo Router from treating it as a route.
+- `src/app/playbook/index.tsx` — the screen component. Imports `PLAYBOOK_SECTIONS` from `@/data/playbook`, renders the `ScrollView` + section/card structure, defines its own `StyleSheet.create` styles.
+- `src/data/playbook.ts` — the topic/section data described above. (Correction: an earlier draft placed this at `src/app/playbook/_data.ts` on the theory that a leading underscore excludes a file from Expo Router. That's incorrect — Expo Router only special-cases the exact filename `_layout` and `+`-prefixed files; anything else under `src/app/` becomes a real route. Verified via `npx expo export -p web`, which produced a live, blank `/playbook/_data` route. The data file lives outside `src/app/` entirely to avoid this.)
+- `src/app/playbook/_layout.tsx` — sets `headerShown: false` for this screen, since the default Stack header (light background, "playbook/index" title) doesn't match the dark full-bleed screen design and wasn't part of the original mockup.
 - Color and spacing constants live as local `const`s at the top of `index.tsx` (not a shared theme file) — there's no second consumer yet, so a shared theme module would be premature.
 - Cards are `Pressable` with no `onPress` behavior for now (or a no-op) — wiring to `router.push(topic.slug)` happens when the first topic route is built.
 
@@ -92,5 +95,5 @@ This is a visual screen with no business logic, so verification is manual: run t
 ## Open items for later specs
 
 - The 10 individual topic routes (content, interactivity, code examples).
-- Whether/how `_data.ts`'s topic list gets consumed by the topic routes themselves (e.g. for a "next topic" link) — not decided yet, deliberately deferred.
+- Whether/how `src/data/playbook.ts`'s topic list gets consumed by the topic routes themselves (e.g. for a "next topic" link) — not decided yet, deliberately deferred.
 - Any future theme/dark-light-mode system, if it gets picked up as its own topic.
