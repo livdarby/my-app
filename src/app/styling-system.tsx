@@ -111,8 +111,8 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: 16, paddingVertical: 20 },
   section: { marginBottom: 32 },
   sectionTitle: { color: "#ffffff", fontSize: 18, fontWeight: "700", marginBottom: 4 },
-  sectionCaption: { color: "rgba(255,255,255,0.65)", fontSize: 13, marginBottom: 16 },
-  toggleRow: { flexDirection: "row", gap: 8, marginBottom: 16, flexWrap: "wrap" },
+  sectionCaption: { color: "rgba(255,255,255,0.65)", fontSize: 13, marginBottom: 12 },
+  toggleRow: { flexDirection: "row", gap: 8, marginBottom: 12, flexWrap: "wrap" },
   toggleButton: {
     paddingHorizontal: 12,
     paddingVertical: 6,
@@ -142,5 +142,5 @@ const styles = StyleSheet.create({
     padding: 16,
     alignItems: "center",
   },
-  cascadeDemoText: { color: "#ffffff", fontSize: 14 },
+  cascadeDemoText: { fontSize: 14 },
 });

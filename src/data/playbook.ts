@@ -6,11 +6,6 @@ export type PlaybookTopic = {
   icon: string;
 };
 
-export type PlaybookSection = {
-  title: string;
-  topics: PlaybookTopic[];
-};
-
 export const PLAYBOOK_SECTIONS = [
   {
     title: "Layout & Styling",

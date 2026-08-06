@@ -103,7 +103,7 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: 16, paddingVertical: 20 },
   section: { marginBottom: 32 },
   sectionTitle: { color: "#ffffff", fontSize: 18, fontWeight: "700", marginBottom: 4 },
-  sectionCaption: { color: "rgba(255,255,255,0.65)", fontSize: 13, marginBottom: 16 },
+  sectionCaption: { color: "rgba(255,255,255,0.65)", fontSize: 13, marginBottom: 12 },
   toggleGroupLabel: {
     color: "rgba(255,255,255,0.5)",
     fontSize: 11,
@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
     marginBottom: 6,
   },
-  toggleRow: { flexDirection: "row", gap: 8, marginBottom: 16, flexWrap: "wrap" },
+  toggleRow: { flexDirection: "row", gap: 8, marginBottom: 12, flexWrap: "wrap" },
   toggleButton: {
     paddingHorizontal: 12,
     paddingVertical: 6,
@@ -127,6 +127,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 12,
     minHeight: 200,
+    gap: 8,
   },
   chip: {
     backgroundColor: ACCENT,
