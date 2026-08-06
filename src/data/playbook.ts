@@ -11,7 +11,7 @@ export type PlaybookSection = {
   topics: PlaybookTopic[];
 };
 
-const PLAYBOOK_SECTIONS_DATA = [
+export const PLAYBOOK_SECTIONS = [
   {
     title: "Layout & Styling",
     topics: [
@@ -102,17 +102,17 @@ const PLAYBOOK_SECTIONS_DATA = [
       },
     ],
   },
-] as const;
+] as const as PlaybookSection[];
 
-export const PLAYBOOK_SECTIONS = PLAYBOOK_SECTIONS_DATA as unknown as PlaybookSection[];
-
-export type TopicSlug = (typeof PLAYBOOK_SECTIONS_DATA)[number]["topics"][number]["slug"];
+export type TopicSlug = (typeof PLAYBOOK_SECTIONS)[number]["topics"][number]["slug"];
 
 export function getTopicBySlug(slug: TopicSlug): PlaybookTopic {
-  const allTopics = (PLAYBOOK_SECTIONS_DATA as unknown as PlaybookSection[]).flatMap((section) => section.topics);
-  const topic = allTopics.find((candidate) => candidate.slug === slug);
-  if (!topic) {
-    throw new Error(`Unknown playbook topic slug: ${slug}`);
+  for (const section of PLAYBOOK_SECTIONS) {
+    for (const topic of section.topics) {
+      if (topic.slug === slug) {
+        return topic;
+      }
+    }
   }
-  return topic;
+  throw new Error(`Unknown playbook topic slug: ${slug}`);
 }
