@@ -1,0 +1,96 @@
+# Playbook Index Screen — Design
+
+## Context
+
+`my-app` is being turned into a personal "playbook" — a reference app of small, interactive Expo/React Native examples the user can look up and read working code for. The first 10 topics have been scoped (in conversation, not yet written to a separate doc) across four categories:
+
+- **Layout & Styling** — layout primitives, flexbox, styling system
+- **Navigation** — routing basics, layouts & navigators, groups/modals
+- **State** — `useState` driving controlled inputs, `useState` pitfalls
+- **Animation** — Reanimated fundamentals, Gesture Handler
+
+Each topic will eventually be its own route under `src/app/playbook/`, with interactive elements wherever it makes sense (toggle buttons, draggable examples, etc.). This spec covers **only the index/landing screen** for that section — the topic routes themselves are a separate, later piece of work.
+
+The project is currently a near-empty Expo Router SDK 57 app (`src/app/index.tsx` is a placeholder "Hello, World", `src/app/_layout.tsx` is a bare `<Stack />`). No styling library (NativeWind/Tailwind) is installed — styling is plain `StyleSheet`.
+
+## Visual direction
+
+A "Gradient Playground" mockup was reviewed and approved via the brainstorming visual companion: a dark canvas with vibrant, softly-glowing cards per topic, grouped under section headers.
+
+**Constraint:** `expo-linear-gradient` will **not** be added as a dependency (explicit user decision). True CSS-style gradients aren't available on plain RN `View`s, so the visual direction is approximated with solid tinted card colors grouped by hue family, plus a colored shadow per card to preserve some of the "glow" quality, rather than a flat, dependency-free look.
+
+## Goals
+
+- Build the index screen for `src/app/playbook/`, listing all 10 topics grouped under their 4 categories.
+- Match the approved visual direction (dark background, vibrant tinted cards, glowing shadows, grouped-with-headers layout).
+- Keep the screen itself simple/static — all interactivity (toggles, gestures, color pickers, press animations) is reserved for the individual topic routes, not the index.
+
+## Non-goals / out of scope
+
+- The 10 topic routes themselves (separate future work; this spec is index-only).
+- Light/dark mode toggle, accent-color picker, or any theme system — explicitly deferred; may become their own topic route later, not a global control.
+- Press/tap animation on the index cards — index stays static; `Pressable`'s default opacity feedback is enough. Animated feedback (scale/tilt) is reserved as content for the animation topic routes themselves.
+- Navigation wiring on card tap — the topic routes don't exist yet, so cards render but don't navigate. `router.push()` gets wired in when the corresponding route is built.
+- `FlatList`/`SectionList` virtualization — the list is a fixed 10 items; virtualizing it would add API surface without benefit and isn't what this reference app is trying to teach on this screen.
+- A shared cross-app theme/design-token system — colors and spacing are local constants in this screen for now; revisit only if/when more screens need to share them.
+
+## Data & structure
+
+A small colocated data file holds the topic list as plain data (no classes/abstractions):
+
+```
+src/app/playbook/_data.ts
+```
+
+Shape:
+
+```ts
+type PlaybookTopic = {
+  slug: string;      // reserved for future route, e.g. "layout-primitives"
+  label: string;      // "Layout Primitives"
+  subtitle: string;   // "View · Text · Pressable"
+  color: string;      // solid tint for the card background
+};
+
+type PlaybookSection = {
+  title: string;       // "Layout & Styling"
+  topics: PlaybookTopic[];
+};
+```
+
+Exported as `PLAYBOOK_SECTIONS: PlaybookSection[]`, four entries, matching the categories above (three topics each for Layout & Styling and Navigation, two each for State and Animation — 10 total).
+
+The index screen itself lives at:
+
+```
+src/app/playbook/index.tsx
+```
+
+It renders a `ScrollView` that maps over `PLAYBOOK_SECTIONS`: a section header (`Text`) followed by a `map()` over that section's `topics`, each rendered as a card. Plain `map()`, not `FlatList`/`SectionList` (see non-goals).
+
+## Visual design tokens
+
+- **Screen background:** solid dark plum, `#15101f`.
+- **Section header text:** small, uppercase, letter-spaced, muted lavender `#a89bc9`, e.g. "LAYOUT & STYLING".
+- **Cards:** solid tinted background color per topic. Colors are grouped by hue family per category (drawing from the approved mockup's gradient stops), e.g. purples/pinks for one category, teals for another, ambers for another — exact hex values chosen during implementation to stay visually distinct within and across groups.
+- **Card glow:** a colored shadow matching the card's own color (`shadowColor` = card color, soft `shadowOpacity`/`shadowRadius`, plus `elevation` for Android) to keep a "glowing" quality without a real gradient.
+- **Icon chip:** small translucent white circle (`rgba(255,255,255,0.22)`) containing a simple glyph, left-aligned in the card.
+- **Card text:** label in bold white (~15px), subtitle in ~80%-opacity white (~11px) beneath it.
+- **Spacing:** 16px horizontal screen padding, ~10px vertical gap between cards within a section, ~20px gap between section groups.
+
+## Component composition
+
+- `src/app/playbook/index.tsx` — the screen component. Imports `PLAYBOOK_SECTIONS` from `_data.ts`, renders the `ScrollView` + section/card structure, defines its own `StyleSheet.create` styles.
+- `src/app/playbook/_data.ts` — the topic/section data described above. A leading underscore keeps Expo Router from treating it as a route.
+- Color and spacing constants live as local `const`s at the top of `index.tsx` (not a shared theme file) — there's no second consumer yet, so a shared theme module would be premature.
+- Cards are `Pressable` with no `onPress` behavior for now (or a no-op) — wiring to `router.push(topic.slug)` happens when the first topic route is built.
+
+## Testing / verification
+
+This is a visual screen with no business logic, so verification is manual: run the app (`expo start`), navigate to `/playbook`, and visually confirm against the approved mockup — grouped sections render in order, all 10 topics appear with correct labels/subtitles, cards are visually distinct and legible in the dark theme, and layout holds up on both a small and large device size (e.g. iPhone SE vs. iPhone Pro Max simulator, or resizing the web preview).
+
+## Open items for later specs
+
+- The 10 individual topic routes (content, interactivity, code examples).
+- Whether/how `_data.ts`'s topic list gets consumed by the topic routes themselves (e.g. for a "next topic" link) — not decided yet, deliberately deferred.
+- Any future theme/dark-light-mode system, if it gets picked up as its own topic.
