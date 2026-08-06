@@ -1,3 +1,4 @@
+import { useRouter } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { PLAYBOOK_SECTIONS, type PlaybookTopic } from "@/data/playbook";
@@ -20,8 +21,10 @@ export default function PlaybookIndex() {
 }
 
 function TopicCard({ topic }: { topic: PlaybookTopic }) {
+  const router = useRouter();
   return (
     <Pressable
+      onPress={() => router.push(`/${topic.slug}`)}
       style={[
         styles.card,
         {
