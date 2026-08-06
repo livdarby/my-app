@@ -1,12 +1,9 @@
 import { useState, type ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { PLAYBOOK_SECTIONS } from "@/data/playbook";
+import { getTopicBySlug } from "@/data/playbook";
 
-const ACCENT =
-  PLAYBOOK_SECTIONS.flatMap((section) => section.topics).find(
-    (topic) => topic.slug === "layout-primitives"
-  )?.color ?? "#7C5CFF";
+const ACCENT = getTopicBySlug("layout-primitives").color;
 
 export default function LayoutPrimitives() {
   return (

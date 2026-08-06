@@ -107,11 +107,12 @@ export const PLAYBOOK_SECTIONS = [
 export type TopicSlug = (typeof PLAYBOOK_SECTIONS)[number]["topics"][number]["slug"];
 
 export function getTopicBySlug(slug: TopicSlug): PlaybookTopic {
-  const topic = PLAYBOOK_SECTIONS.flatMap((section) => section.topics).find(
-    (candidate) => candidate.slug === slug
-  );
-  if (!topic) {
-    throw new Error(`Unknown playbook topic slug: ${slug}`);
+  for (const section of PLAYBOOK_SECTIONS) {
+    for (const topic of section.topics) {
+      if (topic.slug === slug) {
+        return topic;
+      }
+    }
   }
-  return topic;
+  throw new Error(`Unknown playbook topic slug: ${slug}`);
 }
