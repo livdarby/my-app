@@ -1,20 +1,25 @@
 import { useState, type ReactNode } from "react";
+import { Stack } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { getTopicBySlug } from "@/data/playbook";
 
-const ACCENT = getTopicBySlug("layout-primitives").color;
+const topic = getTopicBySlug("layout-primitives");
+const ACCENT = topic.color;
 
 export default function LayoutPrimitives() {
   return (
-    <SafeAreaView style={styles.safeArea} edges={["bottom"]}>
-      <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-        <ViewSection />
-        <TextSection />
-        <PressableSection />
-        <ScrollViewSection />
-      </ScrollView>
-    </SafeAreaView>
+    <>
+      <Stack.Screen options={{ title: topic.label }} />
+      <SafeAreaView style={styles.safeArea} edges={["bottom"]}>
+        <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+          <ViewSection />
+          <TextSection />
+          <PressableSection />
+          <ScrollViewSection />
+        </ScrollView>
+      </SafeAreaView>
+    </>
   );
 }
 
