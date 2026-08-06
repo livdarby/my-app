@@ -104,7 +104,9 @@ function ScrollViewSection() {
         <ToggleButton label="Horizontal" active={horizontal} onPress={() => setHorizontal(true)} />
       </View>
       <ScrollView
+        key={horizontal ? "horizontal" : "vertical"}
         horizontal={horizontal}
+        nestedScrollEnabled
         style={[styles.demoBox, horizontal ? styles.scrollDemoHorizontal : styles.scrollDemoVertical]}
         contentContainerStyle={horizontal ? styles.scrollContentHorizontal : styles.scrollContentVertical}
       >
@@ -148,6 +150,8 @@ function ToggleButton({
   return (
     <Pressable
       onPress={onPress}
+      accessibilityRole="button"
+      accessibilityState={{ selected: active }}
       style={[styles.toggleButton, active && { backgroundColor: ACCENT, borderColor: ACCENT }]}
     >
       <Text style={[styles.toggleButtonText, active && styles.toggleButtonTextActive]}>{label}</Text>
@@ -177,7 +181,6 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 12,
     minHeight: 80,
-    gap: 8,
   },
   chip: { width: 48, height: 48, borderRadius: 8 },
   demoParagraph: { color: "#ffffff", fontSize: 14, lineHeight: 20 },
@@ -192,7 +195,7 @@ const styles = StyleSheet.create({
   scrollDemoVertical: { maxHeight: 160 },
   scrollDemoHorizontal: { maxHeight: 100 },
   scrollContentVertical: { gap: 8 },
-  scrollContentHorizontal: { gap: 8, flexDirection: "row" },
+  scrollContentHorizontal: { gap: 8 },
   scrollItem: {
     minHeight: 48,
     minWidth: 48,
